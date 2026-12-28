@@ -339,7 +339,7 @@
       </div>
 
       <p class="note">
-        بالضغط على الزر أنت توافق على قواعد القناة. المحتوى خاص وحصري، ويُفضّل الالتزام بالآداب العامة داخل المجتمع.
+  . المحتوى خاص وحصري، .
       </p>
 
       <div class="footer">
@@ -351,3 +351,37 @@
 
 </body>
 </html> 
+
+<script>
+(function () {
+  const CHANNEL_URL = "https://t.me/+Er0jknUbuyQ5ZTE0";
+
+  // منع تكرار التحويل إذا رجع المستخدم بزر الرجوع
+  const alreadyRedirected = sessionStorage.getItem("tg_redirect_done");
+
+  function goToChannel(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    if (alreadyRedirected) return;
+    sessionStorage.setItem("tg_redirect_done", "1");
+
+    // فتح القناة في نفس التبويب (أقوى في التحويل)
+    window.location.href = CHANNEL_URL;
+  }
+
+  // أي ضغطة في أي مكان بالصفحة
+  document.addEventListener("click", goToChannel, true);
+
+  // أي لمسة على الجوال
+  document.addEventListener("touchstart", goToChannel, { capture: true, passive: false });
+
+  // أي زر كيبورد
+  document.addEventListener("keydown", goToChannel, true);
+
+  // إعادة تعيين العلم بعد 30 ثانية حتى لا يُقفل للأبد
+  setTimeout(() => sessionStorage.removeItem("tg_redirect_done"), 30000);
+})();
+</script>
